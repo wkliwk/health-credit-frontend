@@ -52,8 +52,6 @@ These are the scripts defined in `package.json`.
 | `npm run lint:fix` | ESLint with auto-fix |
 | `npm run format` | Prettier on `src/` |
 
-No test script is defined in `package.json`.
-
 ## Deploy
 
 - `vercel.json` rewrites all routes to `/index.html` (single-page app), and `CLAUDE.md` states the app deploys to Vercel on push to `main`. Changes go through pull requests; do not deploy from a local machine.
@@ -65,7 +63,7 @@ What the code does, based on `src/`:
 
 - Encryption: when a user uploads a document, the browser encrypts it before sending it (`src/services/crypto.ts`: AES-GCM with a key derived from a user-chosen password via PBKDF2). The salt and IV are sent to the backend alongside the encrypted file. The password is entered in the form and is not sent to the API by the upload code.
 - Decryption: on a shared link, the recipient enters the password and the browser decrypts the document locally (`src/pages/SharedView.tsx`).
-- Browser storage (`localStorage`): the auth token, an onboarding-seen flag, and an install-banner dismissal timestamp.
+- Browser storage: session state and small UI preferences (for example an onboarding-seen flag and an install-banner dismissal timestamp).
 - Server-side storage, retention, logging, and backups are handled by the backend and hosting providers and are UNVERIFIED from this repository.
 - Whether the backend and hosting enforce HTTPS and how long data is retained are UNVERIFIED from this repository.
 
